@@ -10,8 +10,10 @@
   },
   "mounts": [
     "source=cursor-state,target=/home/node/.cursor,type=volume",
+    "source=${localEnv:HOME}/projects/rednaw/store/tientje-ketama,target=/workspaces/tientje-ketama/.cursor,type=bind",
     "source=${localEnv:HOME}/.cursor/skills,target=/home/node/.cursor/skills,type=bind",
     "source=${localEnv:HOME}/.cursor/skills,target=/workspaces/tientje-ketama/.cursor/skills,type=bind",
+    "source=${localEnv:HOME}/projects/rednaw/store/rednaw/history.md,target=/workspaces/tientje-ketama/.cursor/history.md,type=bind",
     "source=${localEnv:HOME}/.ssh,target=/home/node/.ssh,type=bind",
     "source=${localEnv:HOME}/.config/sops,target=/home/node/.config/sops,type=bind,readonly"
   ],
