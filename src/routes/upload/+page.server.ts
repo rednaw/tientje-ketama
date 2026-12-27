@@ -2,6 +2,7 @@ import { fail, redirect } from '@sveltejs/kit';
 import { prisma } from '$lib/server/prisma';
 import { writeRecording, getRecordingPath } from '$lib/server/storage';
 import { extractRecordedDate } from '$lib/server/metadata';
+import { uploadsEnabled } from '$lib/server/uploads';
 import { randomUUID } from 'crypto';
 
 const MAX_SIZE = 20 * 1024 * 1024; // 20MB
@@ -12,6 +13,10 @@ export function load() {
 
 export const actions = {
   default: async ({ request }) => {
+    if (!uploadsEnabled()) {
+      return fail(403, { error: 'Upload is temporarily disabled' });
+    }
+
     const formData = await request.formData();
     const file = formData.get('file') as File | null;
 

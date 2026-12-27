@@ -2,8 +2,8 @@
   import { enhance } from '$app/forms';
   import { goto } from '$app/navigation';
 
-  /** @type {import('./$types').ActionData} */
-  let { form } = $props();
+  /** @type {import('./$types').PageData} */
+  let { data, form } = $props();
   let uploading = $state(false);
   let fileName = $state('');
 
@@ -31,6 +31,9 @@
 
 <h1>Upload recording</h1>
 
+{#if !data.uploadsEnabled}
+  <p class="status">Upload is temporarily disabled.</p>
+{:else}
 <form method="POST" enctype="multipart/form-data" use:enhance={handleSubmit}>
   <label class="file-input" class:has-file={fileName}>
     <input
@@ -57,6 +60,7 @@
 
 {#if form?.error}
   <p class="error">{form.error}</p>
+{/if}
 {/if}
 
 <style>

@@ -2,7 +2,7 @@
   import '../app.css';
   import { page } from '$app/state';
 
-  let { children } = $props();
+  let { data, children } = $props();
 </script>
 
 <div class="shell">
@@ -14,7 +14,9 @@
       </a>
       <div class="nav-links">
         <a href="/" class:active={page.url.pathname === '/'}>Recordings</a>
-        <a href="/upload" class:active={page.url.pathname === '/upload'}>Upload</a>
+        {#if data.uploadsEnabled}
+          <a href="/upload" class:active={page.url.pathname === '/upload'}>Upload</a>
+        {/if}
       </div>
     </nav>
   </header>

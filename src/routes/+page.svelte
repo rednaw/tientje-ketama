@@ -26,7 +26,9 @@
 {#if data.recordings.length === 0}
   <div class="empty">
     <p>No recordings yet.</p>
-    <a href="/upload">Upload the first one</a>
+    {#if data.uploadsEnabled}
+      <a href="/upload">Upload the first one</a>
+    {/if}
   </div>
 {:else}
   <ul class="list">

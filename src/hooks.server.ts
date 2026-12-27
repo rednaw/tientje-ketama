@@ -1,4 +1,16 @@
-import type { HandleServerError } from '@sveltejs/kit';
+import type { Handle, HandleServerError } from '@sveltejs/kit';
+import { uploadsEnabled } from '$lib/server/uploads';
+
+export const handle: Handle = async ({ event, resolve }) => {
+  if (
+    !uploadsEnabled() &&
+    event.url.pathname === '/upload' &&
+    event.request.method === 'POST'
+  ) {
+    return new Response('Upload is temporarily disabled', { status: 403 });
+  }
+  return resolve(event);
+};
 
 export const handleError: HandleServerError = ({ error: err, event }) => {
   console.error('Server error:', err);
